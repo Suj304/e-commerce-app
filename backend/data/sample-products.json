@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Sample T-Shirt",
+    "description": "Comfortable cotton t-shirt",
+    "price": 19.99,
+    "currency": "USD",
+    "inventory": 120,
+    "sku": "TSHIRT-001",
+    "imageUrl": "https://via.placeholder.com/600x400?text=T-Shirt"
+  },
+  {
+    "title": "Water Bottle",
+    "description": "Insulated water bottle",
+    "price": 24.5,
+    "currency": "USD",
+    "inventory": 80,
+    "sku": "BOTTLE-001",
+    "imageUrl": "https://via.placeholder.com/600x400?text=Bottle"
+  }
+]

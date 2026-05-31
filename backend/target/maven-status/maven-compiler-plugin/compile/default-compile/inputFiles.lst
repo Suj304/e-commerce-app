@@ -1,0 +1,15 @@
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/controller/ProductController.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/service/CustomUserDetailsService.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/security/JwtFilter.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/service/ProductImportService.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/Application.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/config/DataInitializer.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/repository/ProductRepository.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/model/UserAccount.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/model/Product.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/config/SecurityConfig.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/security/JwtUtil.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/controller/AuthController.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/repository/UserRepository.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/controller/SupplierController.java
+/workspaces/e-commerce-app/backend/src/main/java/com/example/ecommerce/service/SupplierImportService.java
