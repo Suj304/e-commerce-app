@@ -41,21 +41,39 @@ export default function AdminProducts() {
     const text = await file.text()
     let data
     try { data = JSON.parse(text) } catch (e) { alert('Invalid JSON'); setLoading(false); return }
-    await fetch('/api/products/import', { method: 'POST', headers: authHeaders(), body: JSON.stringify(data) })
+    const res = await fetch('/api/products/import', { method: 'POST', headers: authHeaders(), body: JSON.stringify(data) })
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}))
+      alert(body.error || 'Import failed')
+      setLoading(false)
+      return
+    }
     load()
     setLoading(false)
   }
 
   const handleLogin = async () => {
     if (!username || !password) return alert('Enter username and password')
-    const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) })
-    const body = await res.json()
-    if (!res.ok) return alert(body.error || 'Login failed')
-    localStorage.setItem('authToken', body.token)
-    setAuthToken(body.token)
-    setUsername('')
-    setPassword('')
-    load()
+    try {
+      setLoading(true)
+      const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) })
+      const body = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        alert(body.error || `Login failed (${res.status})`)
+        setLoading(false)
+        return
+      }
+      localStorage.setItem('authToken', body.token)
+      setAuthToken(body.token)
+      setUsername('')
+      setPassword('')
+      load()
+    } catch (error) {
+      console.error('Login request error:', error)
+      alert('Login request failed: ' + error.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleLogout = () => {
@@ -69,7 +87,7 @@ export default function AdminProducts() {
 
       <section style={{marginBottom: '1rem'}}>
         <h3>Import products (JSON file)</h3>
-        {adminToken ? (
+        {authToken ? (
           <div>
             <input type="file" accept="application/json" onChange={e => setFile(e.target.files && e.target.files[0])} />
             <button onClick={handleImport} disabled={loading} style={{marginLeft: '0.5rem'}}>Import</button>
